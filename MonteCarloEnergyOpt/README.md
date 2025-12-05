@@ -3,11 +3,12 @@
 MPI + OpenMP Monte Carlo + simulated annealing mini-application for a toy molecule. Each MPI rank runs independent trajectories; OpenMP parallelizes energy evaluation. Outputs per-rank CSV logs for scaling analysis.
 
 ## Build
-- Prereqs: C++17 compiler, MPI, OpenMP.
-- Local build: `make`
-- Run tests: `make tests`
-- Conda env for analysis: `conda env create -f env/environment.yml`
-- Apptainer: build `env/project.def` if desired.
+- **Prereqs**: C++17 compiler, MPI, OpenMP.
+- **C++ build**: `make`
+- **Run tests**: `make tests`
+- **Python setup**: `./setup_env.sh` (see [PYTHON_SETUP.md](PYTHON_SETUP.md) for details)
+- **Alternative**: Conda env with `conda env create -f env/environment.yml`
+- **Apptainer**: build `env/project.def` if desired.
 
 ## Quickstart
 ```bash

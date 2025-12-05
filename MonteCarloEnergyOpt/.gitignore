@@ -1,8 +1,28 @@
+# Build artifacts
 build/
 *.o
 *.sif
+
+# Logs
 *.log
+
+# Python
 __pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+.pytest_cache/
+
+# OS
 .DS_Store
+Thumbs.db
+
+# Results (keep CSVs but ignore plots)
 results/plots/*.png
 results/plots/*.csv

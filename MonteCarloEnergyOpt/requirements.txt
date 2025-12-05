@@ -1,4 +1,15 @@
-numpy==1.26.4
-pandas==2.1.4
-matplotlib==3.8.2
-mpi4py==3.1.5
+# Core scientific computing
+numpy>=1.24.0,<2.0.0
+pandas>=2.0.0,<3.0.0
+
+# Visualization
+matplotlib>=3.7.0,<4.0.0
+
+# Optional: For MPI-parallel analysis (not required for basic plotting)
+# Uncomment if you need mpi4py:
+# mpi4py>=3.1.0,<4.0.0
+
+# Development tools (optional, uncomment if needed)
+# pytest>=7.4.0
+# black>=23.0.0
+# flake8>=6.0.0
