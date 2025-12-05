@@ -1,0 +1,10 @@
+name: montecarloenergyopt
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy
+  - pandas
+  - matplotlib
+  - mpi4py
+  - openmpi

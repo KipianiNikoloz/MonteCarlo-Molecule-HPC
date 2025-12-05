@@ -1,0 +1,20 @@
+Bootstrap: docker
+From: ubuntu:22.04
+
+%labels
+    Author MonteCarloEnergyOpt
+    Description "MPI + OpenMP Monte Carlo energy minimization mini-app"
+
+%post
+    apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        build-essential cmake git ca-certificates \
+        openmpi-bin libopenmpi-dev python3 python3-pip python3-venv && \
+    rm -rf /var/lib/apt/lists/*
+    python3 -m pip install --no-cache-dir numpy pandas matplotlib mpi4py
+
+%environment
+    export OMP_NUM_THREADS=${OMP_NUM_THREADS:-1}
+
+%runscript
+    echo "Usage: mpirun -np <N> /workspace/build/mc_molecule [args...]"

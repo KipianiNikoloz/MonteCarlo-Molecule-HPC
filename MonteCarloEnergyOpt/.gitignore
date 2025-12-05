@@ -1,0 +1,8 @@
+build/
+*.o
+*.sif
+*.log
+__pycache__/
+.DS_Store
+results/plots/*.png
+results/plots/*.csv
