@@ -1,0 +1,2 @@
+mpi_ranks,rank,traj_id,seed,N_atoms,N_bonds,steps,T0,alpha,step_size,enable_lj,use_neighbor_list,final_energy,best_energy,acceptance_rate,runtime_seconds
+2,1,0,7961,24,23,100,1.500000,0.990000,0.100000,1,1,0.541468,-0.093171,0.990000,0.018172

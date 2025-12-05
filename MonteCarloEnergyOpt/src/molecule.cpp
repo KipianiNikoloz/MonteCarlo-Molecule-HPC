@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <fstream>
 #include <iostream>
+#include <sstream>
 #include <stdexcept>
 
 namespace {
@@ -78,13 +79,20 @@ Molecule make_molecule_from_file(int num_atoms, const std::string& bonds_file) {
     mol.positions[i] = {static_cast<double>(i), 0.0, 0.0};
   }
 
+  std::string line;
   int i, j;
   double r0, k;
-  while (in >> i >> j >> r0 >> k) {
-    if (i < 0 || j < 0 || i >= num_atoms || j >= num_atoms) {
-      throw std::runtime_error("Bond index out of range in " + bonds_file);
+  while (std::getline(in, line)) {
+    // Skip empty lines and comments
+    if (line.empty() || line[0] == '#') continue;
+    
+    std::istringstream iss(line);
+    if (iss >> i >> j >> r0 >> k) {
+      if (i < 0 || j < 0 || i >= num_atoms || j >= num_atoms) {
+        throw std::runtime_error("Bond index out of range in " + bonds_file);
+      }
+      mol.bonds.push_back({i, j, r0, k});
     }
-    mol.bonds.push_back({i, j, r0, k});
   }
   if (mol.bonds.empty()) {
     throw std::runtime_error("No bonds parsed from " + bonds_file);
